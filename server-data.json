@@ -1,0 +1,53 @@
+{
+  "users": {
+    "mingausantiago": {
+      "username": "MingauSantiago",
+      "passwordHash": "$2a$10$6Ft/do5Y1p7b/oYJyq2rBOgw27QBJqICZdUDjlRRdUhJIgf2JsxP.",
+      "photo": "",
+      "friends": [],
+      "requests": [],
+      "createdAt": 1770916974650
+    }
+  },
+  "messages": [
+    {
+      "from": "mingausantiago",
+      "msg": "a",
+      "when": 1770918125596
+    },
+    {
+      "from": "mingausantiago",
+      "msg": "a",
+      "when": 1770918127201
+    }
+  ],
+  "dm": {},
+  "gameState": {
+    "players": {
+      "jhwWFPMoK-WpFRS6AAAJ": {
+        "id": "jhwWFPMoK-WpFRS6AAAJ",
+        "username": "MingauSantiago",
+        "x": 432.05317399002496,
+        "y": 540.5852730679728,
+        "hp": 100,
+        "role": "human",
+        "inventory": [],
+        "carryingObject": null
+      },
+      "DkjApVRrxBfTGnQ9AAAD": {
+        "id": "DkjApVRrxBfTGnQ9AAAD",
+        "username": "MingauSantiago",
+        "x": 841.188192470789,
+        "y": 478.3030163619002,
+        "hp": 100,
+        "role": "human",
+        "inventory": [],
+        "carryingObject": null
+      }
+    },
+    "objects": [],
+    "timeLeft": 0,
+    "startTime": 1770916952595,
+    "gamePhase": "waiting"
+  }
+}

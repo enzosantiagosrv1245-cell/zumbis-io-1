@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <input type="text" id="chatInput" placeholder="Type a message...">
+
+    <div id="profileBallContainer"></div>
+
+    <!-- Main Menu UI -->
+    <div id="menu-ui">
+        <div id="menu-ui-container">
+
+            <!-- Instructions panel (left) -->
+            <div class="menu-panel" id="instructions-panel">
+                <h2>Controls</h2>
+                <ul>
+                    <li><span class="key">W/A/S/D</span> Move</li>
+                    <li><span class="key">Left Click</span> Attack</li>
+                    <li><span class="key">B</span> Shop</li>
+                    <li><span class="key">E</span> Interact</li>
+                    <li><span class="key">G</span> Drop item</li>
+                    <li><span class="key">C</span> Use function</li>
+                    <li><span class="key">Enter</span> Chat</li>
+                    <li><span class="key">X</span> Instructions</li>
+                </ul>
+            </div>
+
+            <!-- Center panel -->
+            <div class="menu-panel" id="main-menu-panel">
+                <h1>ZOMBS</h1>
+
+                <!-- Shown when logged out -->
+                <div id="login-section">
+                    <button class="profile-btn" id="loginBtn">Login / Register</button>
+                </div>
+
+                <!-- Shown when logged in -->
+                <div id="play-section" class="hidden">
+                    <div class="logged-in-status">
+                        Playing as: <span id="playerName">-</span>
+                    </div>
+                    <button id="playGameBtn">PLAY</button>
+                </div>
+            </div>
+
+            <!-- Right panels -->
+            <div id="right-panels-container">
+                <div class="menu-panel" id="discord-panel">
+                    <h3>Community</h3>
+                    <p>Join our Discord!</p>
+                    <button onclick="window.open('https://discord.gg/', '_blank')">Discord</button>
+                </div>
+                <div class="menu-panel" id="try-3d-panel">
+                    <h3>Try 3D</h3>
+                    <button>Coming Soon</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Login / Register</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button id="loginSubmitBtn">Login</button>
+            <button id="registerBtn">Register</button>
+            <button id="closeModalBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Friends Modal -->
+    <div id="friendsModal" class="modal hidden">
+        <div class="modal-box">
+            <h2>Friends</h2>
+            <input type="text" id="friendInput" placeholder="Player name">
+            <button id="sendFriendRequestBtn">Send Request</button>
+            <h3>Friends</h3>
+            <ul id="friendsList"></ul>
+            <h3>Requests</h3>
+            <ul id="requestsList"></ul>
+            <button onclick="document.getElementById('friendsModal').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-box">
+            <h2>Settings</h2>
+            <button onclick="document.getElementById('settingsModal').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+
+    <!-- Floating DM chat -->
+    <div id="chatFloating" class="hidden">
+        <div id="chatHeader">Chat</div>
+        <div id="chatFriends"></div>
+        <div id="chatMessagesFloating"></div>
+        <div id="chatInputBox">
+            <input type="text" id="chatInputFloating" placeholder="Message...">
+            <button id="sendChatFloating">Send</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="socket.io.js"></script>
+    <script>const socket = io();</script>
+    <script src="game.js"></script>
+    <script src="menu.js"></script>
+
+</body>
+</html>
